@@ -63,7 +63,7 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
-      //max: 2,
+      max: 8,
     },
     // push: process.env.NODE_ENV !== 'production',
   }),
