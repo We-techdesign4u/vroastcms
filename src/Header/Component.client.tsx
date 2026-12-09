@@ -98,8 +98,8 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
               className={`pl-10 gap-5  ${isOpen ? 'opacity-0 hidden' : 'opacity-100 md:flex hidden '}`}
             >
               {topmenu.map((menu, i) => {
-                const activeContent = language === 'AB' ? menu.link.ablabel : menu.link.enlabel
-                if (menu.link.enlabel == 'MORE') {
+                const activeContent = language === 'AB' ? menu.link.ablabel : menu.link.label
+                if (menu.link.label == 'MORE') {
                   return (
                     <div key={i} className="relative group">
                       <span className=" flex gap-2 text-white/80  ">

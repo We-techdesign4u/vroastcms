@@ -13,7 +13,7 @@ type CMSLinkType = {
   appearance?: 'inline' | ButtonProps['variant']
   children?: React.ReactNode
   className?: string
-  enlabel?: string | null
+  label?: string | null
   ablabel?: string | null
   newTab?: boolean | null
   reference?: {
@@ -24,9 +24,9 @@ type CMSLinkType = {
   type?: 'custom' | 'reference' | null
   url?: string | null
   onClick?: () => void
-  activecolor: string
-  textcolor: string
-  hovercolor: string
+  activecolor?: string
+  textcolor?: string
+  hovercolor?: string
 }
 
 export const CMSLink: React.FC<CMSLinkType> = (props) => {
@@ -35,7 +35,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
     appearance = 'inline',
     children,
     className,
-    enlabel,
+    label,
     ablabel,
     newTab,
     reference,
@@ -51,7 +51,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
 
   const { language } = useLanguage()
 
-  const activelabel = language === 'AB' ? ablabel : enlabel
+  const activelabel = language === 'AB' ? ablabel : label
 
   const href =
     type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
@@ -174,7 +174,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
           className="text-nowrap leading-5 font-itcblair relative w-fit block overflow-hidden uppercase"
         >
           <div>
-            {enlabel?.split('').map((l: string, i: number) => {
+            {label?.split('').map((l: string, i: number) => {
               const isActive = pathname === href
               return (
                 <motion.span
@@ -190,7 +190,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
             })}
           </div>
           <div className="absolute inset-0">
-            {enlabel?.split('').map((l: string, i: number) => {
+            {label?.split('').map((l: string, i: number) => {
               return (
                 <motion.span
                   variants={{ initial: { y: '100%' }, hovered: { y: 0 } }}

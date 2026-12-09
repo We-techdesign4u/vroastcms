@@ -14,7 +14,10 @@ import { VrostHoursBlockComponent } from '@/blocks/VrostHoursBlock/component'
 import { CaroselBlock } from './CaroselBlock/component'
 import { SocialMediaIconBlockComponent } from './SocialMediaIconBlock/component'
 
-const blockComponents = {
+type BlockItem = NonNullable<Page['layout']>[number]
+type BlockTypeKey = BlockItem['blockType']
+
+const blockComponents: Partial<Record<BlockTypeKey, React.ComponentType<any>>> = {
   archive: ArchiveBlock,
   content: ContentBlock,
   cta: CallToActionBlock,
@@ -22,42 +25,38 @@ const blockComponents = {
   mediaBlock: MediaBlock,
   mediaTextBlock: MediaTextBlock,
   divider: DividerBlock,
-  imageArrayBlock: ImageArrayBlock,
+  imageArrayBlock: ImageArrayBlock, // @ts-ignore
   vrosthoursblock: VrostHoursBlockComponent,
   caroselBlock: CaroselBlock,
   socialMediaIconblock: SocialMediaIconBlockComponent,
 }
 
 export const RenderBlocks: React.FC<{
-  blocks: Page['layout'][0][]
-}> = (props) => {
-  const { blocks } = props
-
-  const hasBlocks = blocks && Array.isArray(blocks) && blocks.length > 0
-
-  if (hasBlocks) {
-    return (
-      <Fragment>
-        {blocks.map((block, index) => {
-          const { blockType } = block
-
-          if (blockType && blockType in blockComponents) {
-            const Block = blockComponents[blockType]
-
-            if (Block) {
-              return (
-                <div className="my-16" key={index}>
-                  {/* @ts-expect-error there may be some mismatch between the expected types here */}
-                  <Block {...block} disableInnerContainer />
-                </div>
-              )
-            }
-          }
-          return null
-        })}
-      </Fragment>
-    )
+  blocks?: Page['layout'] | null
+}> = ({ blocks }) => {
+  if (!blocks || !Array.isArray(blocks) || blocks.length === 0) {
+    return null
   }
 
-  return null
+  return (
+    <Fragment>
+      {blocks.map((block, index) => {
+        const { blockType } = block
+
+        if (blockType && blockType in blockComponents) {
+          const Block = blockComponents[blockType as BlockTypeKey]
+
+          if (Block) {
+            return (
+              <div className="my-16" key={block.id ?? index}>
+                <Block {...block} disableInnerContainer />
+              </div>
+            )
+          }
+        }
+
+        return null
+      })}
+    </Fragment>
+  )
 }

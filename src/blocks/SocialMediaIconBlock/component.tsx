@@ -8,10 +8,10 @@ type SocialMediaIconProps = {
   socialMediaIcon?: {
     id?: string
     Icon?: {
-      url: string
+      url: string | any
       alt?: string
     }
-    Link?: string
+    Link?: string | any
   }[]
 }
 
@@ -25,6 +25,7 @@ export const SocialMediaIconBlockComponent: React.FC<SocialMediaIconProps> = ({
       {socialMediaIcon?.map((social, i) => (
         <Link
           href={social?.Link}
+
           key={i}
           className="w-7.5 h-7.5 flex cursor-pointer justify-center items-center rounded-[6px] bg-primarygold"
         >
@@ -32,13 +33,5 @@ export const SocialMediaIconBlockComponent: React.FC<SocialMediaIconProps> = ({
         </Link>
       ))}
     </div>
-
-    // <div className="flex gap-2">
-    //   <Link
-    //     href={'/'}
-
-    //     className="w-7.5 h-7.5 flex cursor-pointer justify-center items-center rounded-[6px] bg-primarygold"
-    //   ></Link>
-    // </div>
   )
 }

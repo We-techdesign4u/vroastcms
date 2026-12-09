@@ -33,7 +33,14 @@ export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
               >
                 {richText && <RichText data={richText} enableGutter={false} />}
 
-                {enableLink && <CMSLink {...link} />}
+                {enableLink && (
+                  <CMSLink
+                    activecolor="text-primarygold"
+                    textcolor="text-black"
+                    hovercolor="text-primarygold"
+                    {...link}
+                  />
+                )}
               </div>
             )
           })}

@@ -103,7 +103,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
       fields: [
         ...linkTypes,
         {
-          name: 'enlabel',
+          name: 'label',
           type: 'text',
           admin: {
             width: '25%',

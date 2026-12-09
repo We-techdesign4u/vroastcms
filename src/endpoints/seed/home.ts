@@ -5,7 +5,7 @@ type HomeArgs = {
   heroImage: Media
   metaImage: Media
 }
-
+// @ts-ignore
 export const home: (args: HomeArgs) => RequiredDataFromCollectionSlug<'pages'> = ({
   heroImage,
   metaImage,
@@ -21,6 +21,7 @@ export const home: (args: HomeArgs) => RequiredDataFromCollectionSlug<'pages'> =
             type: 'custom',
             appearance: 'default',
             label: 'All posts',
+            ablabel: '',
             url: '/posts',
           },
         },
@@ -29,6 +30,7 @@ export const home: (args: HomeArgs) => RequiredDataFromCollectionSlug<'pages'> =
             type: 'custom',
             appearance: 'outline',
             label: 'Contact',
+            ablabel: '',
             url: '/contact',
           },
         },

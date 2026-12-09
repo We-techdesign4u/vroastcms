@@ -14,7 +14,7 @@ import {
 } from '@payloadcms/richtext-lexical'
 import { link } from '@/fields/link'
 import { color } from 'motion/react'
-import { OpeningHoursBlock } from '../OpeningHoursBlock/config'
+
 import { ImageArrayBlock } from '../ImageArrayBlock/config'
 import { CallToAction } from '../CallToAction/config'
 import { VrostHoursBlock } from '../VrostHoursBlock/config'

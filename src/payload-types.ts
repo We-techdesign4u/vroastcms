@@ -203,7 +203,7 @@ export interface Page {
                   value: number | Post;
                 } | null);
             url?: string | null;
-            enlabel: string;
+            label: string;
             ablabel: string;
             /**
              * Choose how the link should be rendered.
@@ -268,7 +268,7 @@ export interface Page {
                       value: number | Post;
                     } | null);
                 url?: string | null;
-                enlabel: string;
+                label: string;
                 ablabel: string;
                 /**
                  * Choose how the link should be rendered.
@@ -661,7 +661,7 @@ export interface CallToActionBlock {
             value: number | Post;
           } | null);
       url?: string | null;
-      enlabel: string;
+      label: string;
       ablabel: string;
     };
   };
@@ -707,7 +707,7 @@ export interface ContentBlock {
                 value: number | Post;
               } | null);
           url?: string | null;
-          enlabel: string;
+          label: string;
           ablabel: string;
           /**
            * Choose how the link should be rendered.
@@ -1212,7 +1212,7 @@ export interface PagesSelect<T extends boolean = true> {
                     newTab?: T;
                     reference?: T;
                     url?: T;
-                    enlabel?: T;
+                    label?: T;
                     ablabel?: T;
                     appearance?: T;
                   };
@@ -1244,7 +1244,7 @@ export interface PagesSelect<T extends boolean = true> {
                           newTab?: T;
                           reference?: T;
                           url?: T;
-                          enlabel?: T;
+                          label?: T;
                           ablabel?: T;
                           appearance?: T;
                         };
@@ -1338,7 +1338,7 @@ export interface CallToActionBlockSelect<T extends boolean = true> {
               newTab?: T;
               reference?: T;
               url?: T;
-              enlabel?: T;
+              label?: T;
               ablabel?: T;
             };
       };
@@ -1364,7 +1364,7 @@ export interface ContentBlockSelect<T extends boolean = true> {
               newTab?: T;
               reference?: T;
               url?: T;
-              enlabel?: T;
+              label?: T;
               ablabel?: T;
               appearance?: T;
             };
@@ -1838,7 +1838,7 @@ export interface Header {
                 value: number | Post;
               } | null);
           url?: string | null;
-          enlabel: string;
+          label: string;
           ablabel: string;
         };
         id?: string | null;
@@ -1859,7 +1859,7 @@ export interface Header {
                 value: number | Post;
               } | null);
           url?: string | null;
-          enlabel: string;
+          label: string;
           ablabel: string;
         };
         id?: string | null;
@@ -1880,7 +1880,7 @@ export interface Header {
                 value: number | Post;
               } | null);
           url?: string | null;
-          enlabel: string;
+          label: string;
           ablabel: string;
         };
         id?: string | null;
@@ -1914,7 +1914,7 @@ export interface Footer {
                 value: number | Post;
               } | null);
           url?: string | null;
-          enlabel: string;
+          label: string;
           ablabel: string;
         };
         id?: string | null;
@@ -1972,7 +1972,7 @@ export interface Footer {
             value: number | Post;
           } | null);
       url?: string | null;
-      enlabel: string;
+      label: string;
       ablabel: string;
       /**
        * Choose how the link should be rendered.
@@ -1998,7 +1998,7 @@ export interface HeaderSelect<T extends boolean = true> {
               newTab?: T;
               reference?: T;
               url?: T;
-              enlabel?: T;
+              label?: T;
               ablabel?: T;
             };
         id?: T;
@@ -2013,7 +2013,7 @@ export interface HeaderSelect<T extends boolean = true> {
               newTab?: T;
               reference?: T;
               url?: T;
-              enlabel?: T;
+              label?: T;
               ablabel?: T;
             };
         id?: T;
@@ -2028,7 +2028,7 @@ export interface HeaderSelect<T extends boolean = true> {
               newTab?: T;
               reference?: T;
               url?: T;
-              enlabel?: T;
+              label?: T;
               ablabel?: T;
             };
         id?: T;
@@ -2058,7 +2058,7 @@ export interface FooterSelect<T extends boolean = true> {
               newTab?: T;
               reference?: T;
               url?: T;
-              enlabel?: T;
+              label?: T;
               ablabel?: T;
             };
         id?: T;
@@ -2083,7 +2083,7 @@ export interface FooterSelect<T extends boolean = true> {
               newTab?: T;
               reference?: T;
               url?: T;
-              enlabel?: T;
+              label?: T;
               ablabel?: T;
               appearance?: T;
             };

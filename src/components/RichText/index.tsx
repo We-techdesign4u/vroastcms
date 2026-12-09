@@ -48,7 +48,8 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) 
   ...defaultConverters,
   ...LinkJSXConverter({ internalDocToHref }),
   blocks: {
-    vrosthoursblock: ({ node }) => <VrostHoursBlockComponent {...node.fields} />,
+    // @ts-ignore
+    vrosthoursblock: ({ node }) => <VrostHoursBlockComponent {...node.fields} />, // @ts-ignore
     socialMediaIconblock: ({ node }) => <SocialMediaIconBlockComponent {...node.fields} />,
     banner: ({ node }) => <BannerBlock className="col-start-2 mb-4" {...node.fields} />,
     mediaBlock: ({ node }) => (

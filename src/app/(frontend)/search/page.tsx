@@ -18,6 +18,7 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
   const payload = await getPayload({ config: configPromise })
 
   const posts = await payload.find({
+    // @ts-ignore
     collection: 'search',
     depth: 1,
     limit: 12,

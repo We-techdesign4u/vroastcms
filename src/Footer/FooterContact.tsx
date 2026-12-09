@@ -66,9 +66,12 @@ export function Newsletter({}: {}) {
 
       <div className="w-full ">
         <CMSLink
+          activecolor="text-primarygold"
+          textcolor="text-black"
+          hovercolor="text-primarygold"
           appearance={'outline'}
           url={'/comingsoon'}
-          enlabel={contactinfo.english.button}
+          label={contactinfo.english.button}
           ablabel={contactinfo.arabic.button}
         />
       </div>

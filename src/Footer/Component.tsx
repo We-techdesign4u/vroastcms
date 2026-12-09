@@ -15,8 +15,8 @@ export async function Footer() {
   const footerData = await getCachedGlobal('footer', 1)()
 
   const navItems = footerData?.navItems || []
-  const copyrighttext = footerData?.copyright || []
-  const contactinfo = footerData?.contactInfo
+  const copyrighttext = footerData?.copyright || {}
+  const contactinfo = footerData?.contactInfo || []
 
   return (
     <footer className="w-full text-primarygold py-20 px-5 md:px-20 lg:px-30">
@@ -36,6 +36,7 @@ export async function Footer() {
                   appearance="link"
                   activecolor="text-primarygold"
                   textcolor="text-primarygreen"
+                  hovercolor="text-primarygold"
                   className="text-[15px] md:text-[18px] text-primarygold"
                   key={i}
 

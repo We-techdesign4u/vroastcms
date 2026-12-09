@@ -16,7 +16,7 @@ const collections: CollectionSlug[] = [
   'pages',
   'posts',
   'forms',
-  'form-submissions',
+  'form-submissions', // @ts-ignore
   'search',
 ]
 

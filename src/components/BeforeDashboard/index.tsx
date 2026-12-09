@@ -12,7 +12,7 @@ const BeforeDashboard: React.FC = () => {
       <Banner className={`${baseClass}__banner`} type="success">
         <h4>Welcome to your dashboard!</h4>
       </Banner>
-      Here&apos;s what to do next:
+      {/* Here&apos;s what to do next:
       <ul className={`${baseClass}__instructions`}>
         <li>
           <SeedButton />
@@ -52,7 +52,7 @@ const BeforeDashboard: React.FC = () => {
         <li>
           Commit and push your changes to the repository to trigger a redeployment of your project.
         </li>
-      </ul>
+      </ul> */}
       {'Pro Tip: This block is a '}
       <a
         href="https://payloadcms.com/docs/custom-components/overview"

@@ -43,7 +43,7 @@ export const InitTheme: React.FC = () => {
   })();
   `,
       }}
-      id="theme-script"
+      id="theme-script" // @ts-ignore
       strategy="beforeInteractive"
     />
   )

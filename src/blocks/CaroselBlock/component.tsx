@@ -32,9 +32,10 @@ interface CaroselBlockProps {
           | 'center-bottom'
           | 'bottom-right'
           | null
+          | any
         imageblock?: {
-          imagePosition?: 'image-left' | 'image-right' | 'image-below' | 'none' | null
-          image?: number | Media | null
+          imagePosition?: 'image-left' | 'image-right' | 'image-below' | 'none' | null | any
+          image?: any
           imageheight?: number | null
           imagewidth?: number | null
         }
@@ -174,7 +175,7 @@ export const CaroselBlock: React.FC<CaroselBlockProps> = ({ block }) => {
                       }
                     >
                       <Image
-                        alt={media.alt}
+                        alt={media.alt || 'coffee'}
                         src={media.url}
                         width={width}
                         height={height}

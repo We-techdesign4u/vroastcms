@@ -15,7 +15,7 @@ export const CallToActionBlock: React.FC<CTABlockProps> = ({ heading, image }) =
   const url = typeof image === 'object' && image !== null ? image.url : ''
   const { language } = useLanguage()
 
-  const activeContent = language === 'AB' && heading.arabic ? heading.arabic : heading.english
+  const activeContent = language === 'AB' && heading?.arabic ? heading.arabic : heading?.english
 
   return (
     <div
