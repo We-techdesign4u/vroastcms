@@ -78,7 +78,7 @@ export default buildConfig({
       collections: ['pages', 'posts'], // adjust to match your collection slugs
     }),
     s3Storage({
-      clientUploads: true,
+      // clientUploads: true,
       collections: {
         media: {
           prefix: 'media',

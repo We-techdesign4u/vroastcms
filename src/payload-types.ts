@@ -214,6 +214,7 @@ export interface Page {
         }[]
       | null;
     media?: (number | null) | Media;
+    poster?: (number | null) | Media;
   };
   layout?:
     | (
@@ -1219,6 +1220,7 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
             };
         media?: T;
+        poster?: T;
       };
   layout?:
     | T

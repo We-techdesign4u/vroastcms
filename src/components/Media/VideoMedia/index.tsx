@@ -8,10 +8,12 @@ import type { Props as MediaProps } from '../types'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
 
 export const VideoMedia: React.FC<MediaProps> = (props) => {
-  const { onClick, resource, videoClassName } = props
+  const { onClick, resource, videoClassName, poster } = props
 
   const videoRef = useRef<HTMLVideoElement>(null)
   // const [showFallback] = useState<boolean>()
+  const posterimage = props?.poster?.url
+  const postersrc = getMediaUrl(posterimage)
 
   useEffect(() => {
     const { current: video } = videoRef
@@ -36,6 +38,7 @@ export const VideoMedia: React.FC<MediaProps> = (props) => {
         onClick={onClick}
         playsInline
         ref={videoRef}
+        poster={`${postersrc}`}
       >
         <source src={getMediaUrl(`/api/media/file/${filename}`)} />
       </video>

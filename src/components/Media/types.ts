@@ -19,4 +19,10 @@ export interface Props {
   size?: string // for NextImage only
   src?: StaticImageData // for static media
   videoClassName?: string
+  poster?: {
+    url: string
+    alt?: string
+    width?: number
+    height?: number
+  } // for Payload media
 }
