@@ -58,6 +58,8 @@ export default buildConfig({
       ],
     },
   },
+  upload: { limits: { fieldSize: 30000000 } },
+
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,
   db: postgresAdapter({
@@ -76,6 +78,7 @@ export default buildConfig({
       collections: ['pages', 'posts'], // adjust to match your collection slugs
     }),
     s3Storage({
+      clientUploads: true,
       collections: {
         media: {
           prefix: 'media',
