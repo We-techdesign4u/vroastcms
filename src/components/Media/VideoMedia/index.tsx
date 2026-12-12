@@ -6,14 +6,25 @@ import React, { useEffect, useRef } from 'react'
 import type { Props as MediaProps } from '../types'
 
 import { getMediaUrl } from '@/utilities/getMediaUrl'
+import type { Media as MediaType } from '@/payload-types'
+
+function isPopulatedMedia(value: unknown): value is MediaType {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'url' in value &&
+    typeof value.url === 'string' &&
+    value.url.length > 0
+  )
+}
 
 export const VideoMedia: React.FC<MediaProps> = (props) => {
   const { onClick, resource, videoClassName, poster } = props
 
   const videoRef = useRef<HTMLVideoElement>(null)
   // const [showFallback] = useState<boolean>()
-  const posterimage = props?.poster?.url
-  const postersrc = getMediaUrl(posterimage)
+
+  const posterUrl = isPopulatedMedia(poster) ? getMediaUrl(poster.url) : undefined
 
   useEffect(() => {
     const { current: video } = videoRef
@@ -30,7 +41,7 @@ export const VideoMedia: React.FC<MediaProps> = (props) => {
 
     return (
       <video
-        autoPlay
+        autoPlay={true}
         className={cn(videoClassName)}
         controls={false}
         loop
@@ -38,7 +49,7 @@ export const VideoMedia: React.FC<MediaProps> = (props) => {
         onClick={onClick}
         playsInline
         ref={videoRef}
-        poster={`${postersrc}`}
+        poster={posterUrl}
       >
         <source src={getMediaUrl(`/api/media/file/${filename}`)} />
       </video>

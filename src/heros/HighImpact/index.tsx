@@ -10,8 +10,9 @@ import RichText from '@/components/RichText'
 import Image from 'next/image'
 import { Logo } from '@/components/Logo/Logo'
 
-export const HighImpactHero: React.FC<Page['hero']> = ({ links, media, english, arabic }) => {
+export const HighImpactHero: React.FC<Page['hero']> = ({ links, media, english, arabic, poster }) => {
   const { setHeaderTheme } = useHeaderTheme()
+  
 
   useEffect(() => {
     setHeaderTheme('dark')
@@ -38,6 +39,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, media, english, 
             imgClassName="-z-10 h-screen w-full object-cover object-center"
             priority
             resource={media}
+            poster={poster}
           />
         )}
       </div>

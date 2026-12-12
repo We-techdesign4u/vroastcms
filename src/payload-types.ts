@@ -316,6 +316,7 @@ export interface Page {
                   id?: string | null;
                 }[]
               | null;
+            fullwidth?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'imageArrayBlock';
@@ -1282,6 +1283,7 @@ export interface PagesSelect<T extends boolean = true> {
                     image?: T;
                     id?: T;
                   };
+              fullwidth?: T;
               id?: T;
               blockName?: T;
             };

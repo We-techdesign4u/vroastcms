@@ -18,5 +18,10 @@ export const ImageArrayBlock: Block = {
         },
       ],
     },
+    {
+      name: 'fullwidth',
+      label: 'Full width',
+      type: 'checkbox',
+    },
   ],
 }

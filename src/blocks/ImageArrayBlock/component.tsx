@@ -10,15 +10,20 @@ interface ImageArrayBlockProps {
       height?: number
     }
   }>
+  fullwidth?: boolean
 }
 
-export const ImageArrayBlock: React.FC<ImageArrayBlockProps> = ({ images }) => {
+export const ImageArrayBlock: React.FC<ImageArrayBlockProps> = ({ images, fullwidth = false }) => {
   if (!images || images.length === 0) {
     return null
   }
 
   return (
-    <div className="flex flex-col md:flex-row gap-6 w-full max-w-355 mx-auto md:px-30 px-5 py-10 items-center justify-center">
+    <div
+      className={`flex flex-col md:flex-row gap-6 w-full py-10 items-center justify-center ${
+        fullwidth ? '' : 'max-w-355 mx-auto lg:px-30 md:px-20 px-5'
+      }`}
+    >
       {images.map((item, index) => {
         const media = item?.image
         const imageUrl = media?.url

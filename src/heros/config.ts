@@ -1,4 +1,5 @@
 import type { Field } from 'payload'
+import type { Media } from '@/payload-types'
 
 import {
   FixedToolbarFeature,
@@ -8,6 +9,16 @@ import {
 } from '@payloadcms/richtext-lexical'
 
 import { linkGroup } from '@/fields/linkGroup'
+
+const isVideoMedia = (media: unknown): media is Media => {
+  return (
+    typeof media === 'object' &&
+    media !== null &&
+    'mimeType' in media &&
+    typeof media.mimeType === 'string' &&
+    media.mimeType.startsWith('video/')
+  )
+}
 
 export const hero: Field = {
   name: 'hero',
@@ -88,8 +99,11 @@ export const hero: Field = {
       admin: {
         condition: (_, { type } = {}) => ['highImpact', 'mediumImpact'].includes(type),
       },
+
       relationTo: 'media',
-      required: true,
+      // filterOptions: {
+      //   mimeType: { contains: 'image' },
+      // },
     },
   ],
   label: false,

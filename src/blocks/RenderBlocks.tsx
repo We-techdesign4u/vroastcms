@@ -18,11 +18,11 @@ type BlockItem = NonNullable<Page['layout']>[number]
 type BlockTypeKey = BlockItem['blockType']
 
 const blockComponents: Partial<Record<BlockTypeKey, React.ComponentType<any>>> = {
-  archive: ArchiveBlock,
-  content: ContentBlock,
+  //archive: ArchiveBlock,
+  //content: ContentBlock,
   cta: CallToActionBlock,
   formBlock: FormBlock,
-  mediaBlock: MediaBlock,
+  //mediaBlock: MediaBlock,
   mediaTextBlock: MediaTextBlock,
   divider: DividerBlock,
   imageArrayBlock: ImageArrayBlock, // @ts-ignore
