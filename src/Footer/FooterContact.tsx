@@ -28,7 +28,7 @@ export function Newsletter({}: {}) {
 
   const contactinfo = {
     arabic: {
-      heading: 'النشرة البريدي ة ',
+      heading: 'النشرة البريدية',
       placeholder: 'بريدك الإلكتروني',
       text: '*بتحديد هذا المربع، فإنك توافق على استلام نشرتنا البريدية عبرالبريد الإلكتروني، بما في ذلك الرسائل التسويقية المخصصة حولعروض وخدمات ف يروست (VROAST). ',
       button: 'اشترا ك',
@@ -84,8 +84,8 @@ export function Copyright({ copyrighttext }: { copyrighttext: any }) {
 
   const contactinfo = {
     arabic: {
-      TCtitle: 'الشروط والأحكام',
-      PPtitle: 'سياسة الخصوصي ة  ',
+      TCtitle: 'الشروط واألحكام',
+      PPtitle: 'سياسة الخصوصية',
     },
     english: {
       TCtitle: 'Terms & Condition',
