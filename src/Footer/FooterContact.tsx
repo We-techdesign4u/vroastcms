@@ -24,7 +24,7 @@ export function FooterContact({ contactinfo }: { contactinfo: any }) {
   )
 }
 
-export function Navs({ navItems }: { navItems: any }) {
+export function Navs({ navItems = [] }: { navItems?: { link: any }[] }) {
   const { language } = useLanguage()
   const activelang = language === 'AB' ? true : false
 
