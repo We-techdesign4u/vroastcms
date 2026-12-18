@@ -14,12 +14,37 @@ export function FooterContact({ contactinfo }: { contactinfo: any }) {
 
   return (
     <div
+      dir={language === 'AB' ? 'rtl' : 'ltr'}
       lang={language === 'AB' ? 'ar' : 'en'}
       id="contactinfo"
-      className="rich-text gap-6 flex col-span-1 w-full lg:w-150 flex-col"
+      className="rich-text  gap-6 flex col-span-1 w-full lg:w-150 flex-col"
     >
       {activeContent && <RichText enableGutter={false} data={activeContent} enableProse={false} />}
     </div>
+  )
+}
+
+export function Navs({ navItems }: { navItems: any }) {
+  const { language } = useLanguage()
+  const activelang = language === 'AB' ? true : false
+
+  return (
+    <nav className={`flex  py-3 flex-col gap-7  ${activelang ? 'items-end ' : 'items-start'}`}>
+      {navItems.map(({ link }, i) => {
+        return (
+          <CMSLink
+            appearance="link"
+            activecolor="text-primarygold"
+            textcolor="text-primarygreen"
+            hovercolor="text-primarygold"
+            className="text-[15px] md:text-[18px] text-primarygold"
+            key={i}
+
+            {...link}
+          />
+        )
+      })}
+    </nav>
   )
 }
 
@@ -47,6 +72,7 @@ export function Newsletter({}: {}) {
   return (
     <div
       lang={language === 'AB' ? 'ar' : 'en'}
+      dir={language === 'AB' ? 'rtl' : 'ltr'}
       className="rich-text flex flex-col w-full lg:w-fit lg:col-span-2 gap-5"
     >
       <h5 className="rich-text  text-primarygold ">{activeContent.heading}</h5>

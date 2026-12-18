@@ -6,8 +6,7 @@ import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
 import { CMSLink } from '@/components/Link'
 import { Logo } from '@/components/Logo/Logo'
 import Image from 'next/image'
-import { Copyright, FooterContact } from './FooterContact'
-import { Newsletter } from './FooterContact'
+import { Copyright, FooterContact, Newsletter, Navs } from './FooterContact'
 
 // import { useState, useEffect } from 'react'
 
@@ -21,15 +20,15 @@ export async function Footer() {
   return (
     <footer className="w-full text-primarygold py-20 px-5 md:px-20 lg:px-30">
       <div className="py-20 lg:gap-14 gap-10 lg:flex-row border-t-[1px] flex border-primarygold justify-between flex-col">
-        <div className="lg:w-180  w-full justify-center flex">
+        <div className="lg:w-180 w-full justify-center flex">
           <Link className="" href="/">
-            <Logo className="w-180 " />
+            <Logo className="max-w-80 w-full " />
           </Link>
         </div>
 
         {/* <ThemeSelector /> */}
         <div className="col-span-1">
-          <nav className="flex flex-col gap-7 items-start">
+          {/* <nav className="flex flex-col gap-7 items-start">
             {navItems.map(({ link }, i) => {
               return (
                 <CMSLink
@@ -44,7 +43,8 @@ export async function Footer() {
                 />
               )
             })}
-          </nav>
+          </nav> */}
+          <Navs navItems={navItems} />
         </div>
 
         <FooterContact contactinfo={contactinfo} />

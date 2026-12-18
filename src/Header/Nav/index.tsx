@@ -7,6 +7,7 @@ import type { Header as HeaderType } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
 import Link from 'next/link'
 import { SearchIcon } from 'lucide-react'
+import { useLanguage } from '@/providers/Language'
 
 export const HeaderNav: React.FC<{
   data: HeaderType
@@ -14,8 +15,14 @@ export const HeaderNav: React.FC<{
 }> = ({ data, onClick }) => {
   const navItems = data?.navItems || []
 
+  const { language } = useLanguage()
+  const activelang = language === 'AB' ? true : false
+
   return (
-    <nav className="h-full  py-12 pl-5 md:px-35.75 md:py-10.75 gap-8 md:gap-9.25 flex flex-col w-full">
+    <nav
+      dir={language === 'AB' ? 'rtl' : 'ltr'}
+      className={`h-full py-12 px-5 md:px-35.75 md:py-10.75 gap-8 md:gap-9.25 flex flex-col w-full  `}
+    >
       {navItems.map(({ link }, i) => {
         return (
           <div className="w-fit" key={i}>
