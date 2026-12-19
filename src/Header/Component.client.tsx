@@ -63,13 +63,25 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
 
   return (
     <header className="fixed w-full top-0 left-0 z-50 " {...(theme ? { 'data-theme': theme } : {})}>
-      <div className="w-full  relative">
+      <div className="w-full flex justify-center  relative">
         {/*Toggle button header*/}
         <div
-          className={`${isScrolled ? 'bg-primarygreen/30' : 'bg-transparent'} ${isScrolled && isOpen ? 'bg-transparent' : ''} h-12.75 px-5 md:px-12 py-2.5 w-full flex justify-between items-center cursor-pointer group/bar ${isOpen ? 'hover:bg-transparent' : 'hover:bg-primarygreen/40'}  relative z-50
+          className={`${isScrolled ? 'bg-primarygreen/30' : 'bg-transparent'} ${isScrolled && isOpen ? 'bg-transparent' : ''} h-12.75 px-5 md:px-12 py-2.5 w-full flex relative [contain-type:inline-size] cursor-pointer group/bar ${isOpen ? 'hover:bg-transparent' : 'hover:bg-primarygreen/40'}  relative z-50
             `}
         >
-          <div className="flex">
+          <div
+            id="left"
+            className={`
+    absolute left-5 md:left-12 top-1/2 -translate-y-1/2
+    flex items-center
+    transition-all duration-700 ease-in-out
+    ${
+      language === 'AB'
+        ? 'translate-x-[calc(100cqw-100%-2.5rem)] md:translate-x-[calc(100cqw-100%-6rem)] flex-row-reverse'
+        : 'translate-x-0 flex-row'
+    }
+  `}
+          >
             <button
               id="menu-toggle"
               type="button"
@@ -95,13 +107,13 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
             </button>
             {/*extra menu*/}
             <div
-              className={`pl-10 gap-5  ${isOpen ? 'opacity-0 hidden' : 'opacity-100 md:flex hidden '}`}
+              className={` px-10 gap-5 ${language === 'AB' ? 'flex-row-reverse' : 'flex-row'} ${isOpen ? 'opacity-0 hidden' : 'opacity-100 md:flex hidden '}`}
             >
               {topmenu.map((menu, i) => {
                 const activeContent = language === 'AB' ? menu.link.ablabel : menu.link.label
                 if (menu.link.label == 'MORE') {
                   return (
-                    <div key={i} className="relative group">
+                    <div key={i} className="relative   group">
                       <span className=" flex gap-2 text-white/80  ">
                         <CMSLink
                           activecolor="text-white"
@@ -127,8 +139,8 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
                           </svg>
                         </span>
                       </span>
-                      <span className="absolute group-hover:flex hidden pt-4">
-                        <span className="flex min-w-50 flex-col justify-start items-start min-h-40 shadow-md bg-white/90 rounded-md px-5 py-5 gap-4">
+                      <span className="absolute group-hover:flex hidden  pt-4">
+                        <span className="flex min-w-50 flex-col justify-start items-start min-h-40 shadow-md bg-white/90 rounded-md px-5 py-5 gap-5">
                           {moremenu.map((item, i) => {
                             return (
                               <CMSLink
@@ -163,18 +175,35 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
             </div>
           </div>
 
-          <div className="text-white md:text-[15px] flex gap-2">
+          <div
+            id="right"
+            className={`
+    absolute left-5 md:left-12 top-1/2 -translate-y-1/2
+    text-white md:text-[15px] flex gap-2
+    transition-all duration-700 ease-in-out
+    ${
+      language === 'AB'
+        ? 'translate-x-0'
+        : 'translate-x-[calc(100cqw-100%-2.5rem)] md:translate-x-[calc(100cqw-100%-6rem)]'
+    }
+  `}
+          >
             <button
               type="button"
               onClick={() => setLanguage('AB')}
-              className={`transition-opacity ${language !== 'AB' ? 'opacity-50' : 'opacity-100'} cursor-pointer`}
+              className={`transition-opacity duration-300 ${
+                language !== 'AB' ? 'opacity-50' : 'opacity-100'
+              } cursor-pointer`}
             >
               AB
             </button>
+
             <button
               type="button"
               onClick={() => setLanguage('EN')}
-              className={`transition-opacity ${language !== 'EN' ? 'opacity-50' : 'opacity-100'} cursor-pointer`}
+              className={`transition-opacity duration-300 ${
+                language !== 'EN' ? 'opacity-50' : 'opacity-100'
+              } cursor-pointer`}
             >
               EN
             </button>
